@@ -1,0 +1,37 @@
+[
+  {
+    "id": "user-001",
+    "email": "admin@emscorp.com",
+    "name": "Ahmed Khan",
+    "role": "admin",
+    "organizationId": "org-001"
+  },
+  {
+    "id": "user-002",
+    "email": "manager1@emscorp.com",
+    "name": "Fatima Ali",
+    "role": "manager",
+    "organizationId": "org-001"
+  },
+  {
+    "id": "user-003",
+    "email": "manager2@emscorp.com",
+    "name": "Hassan Sheikh",
+    "role": "manager",
+    "organizationId": "org-001"
+  },
+  {
+    "id": "user-004",
+    "email": "viewer1@emscorp.com",
+    "name": "Aisha Malik",
+    "role": "viewer",
+    "organizationId": "org-001"
+  },
+  {
+    "id": "user-005",
+    "email": "viewer2@emscorp.com",
+    "name": "Omar Rashid",
+    "role": "viewer",
+    "organizationId": "org-001"
+  }
+]
