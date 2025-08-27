@@ -1,0 +1,20 @@
+{
+  "day": {
+    "normal": "Today's energy consumption shows a steady pattern with peak usage during business hours (9 AM - 5 PM). The facility consumed 1,245 kWh with a peak demand of 185 kW at 2:30 PM. Overall efficiency is 12% better than yesterday.",
+    "high": "Unusually high energy consumption detected today with 1,680 kWh total usage. Peak demand reached 245 kW during afternoon operations. This represents a 23% increase compared to the daily average. Consider investigating HVAC settings and equipment operation.",
+    "low": "Excellent energy performance today with only 890 kWh consumed. Peak demand stayed below 140 kW throughout the day. This 18% reduction compared to average suggests optimal equipment operation and favorable weather conditions."
+  },
+  "week": {
+    "normal": "This week's energy consumption follows typical patterns with 8,750 kWh total usage across all facilities. Monday and Tuesday showed higher consumption due to weekend startup procedures. Mid-week efficiency improved by 8% compared to last week.",
+    "high": "This week shows concerning energy usage trends with 11,200 kWh consumed - 15% above weekly targets. Manufacturing Plant A accounts for 40% of the excess usage. Recommend immediate equipment audit and operational review.",
+    "low": "Outstanding weekly performance with 7,100 kWh total consumption. All facilities maintained efficient operations with peak demands well below capacity. This 19% improvement saves approximately PKR 28,500 in energy costs."
+  },
+  "month": {
+    "normal": "Monthly energy consumption reached 36,500 kWh across all sites. The Main Office Building and Data Center were the highest consumers at 28% and 22% respectively. Seasonal adjustments for cooling resulted in 5% higher usage than last month.",
+    "high": "This month's energy usage of 42,800 kWh exceeds budget by 18%. The Manufacturing Plant A experienced 25% higher consumption due to increased production schedules. Total additional cost impact is approximately PKR 115,000.",
+    "low": "Exceptional monthly performance with 31,200 kWh consumption - 14% below target. Energy efficiency initiatives across all sites are showing positive results. Estimated monthly savings of PKR 95,000 achieved through optimized operations."
+  },
+  "custom": {
+    "default": "During the selected period, energy consumption patterns varied based on operational requirements and external factors. Peak usage typically occurred during business hours with reduced consumption during off-peak periods. Overall efficiency metrics remained within acceptable ranges."
+  }
+}
