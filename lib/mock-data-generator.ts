@@ -4,7 +4,7 @@ import {
   startOfWeek,
   startOfMonth,
 } from "date-fns";
-import type { EnergyData, TimeRange, DateRange } from "@/types";
+import type { EnergyData, TimeRange, DateRange, KPIMetrics } from "@/types";
 
 // Base consumption patterns for different site types
 const SITE_PATTERNS = {
@@ -164,17 +164,103 @@ export function getDateRangeFromTimeRange(
 }
 
 /**
+ * Generate AI insights for each KPI based on data patterns
+ */
+function generateAIInsights(
+  currentData: EnergyData[],
+  previousData: EnergyData[]
+): {
+  consumption: string;
+  cost: string;
+  peakDemand: string;
+  averagePower: string;
+} {
+  // Find peak consumption hour
+  const peakConsumptionPoint = currentData.reduce((max, point) =>
+    point.consumption > max.consumption ? point : max
+  );
+  const peakHour = new Date(peakConsumptionPoint.timestamp).getHours();
+  
+  // Find lowest consumption hour
+  const lowConsumptionPoint = currentData.reduce((min, point) =>
+    point.consumption < min.consumption ? point : min
+  );
+  const lowHour = new Date(lowConsumptionPoint.timestamp).getHours();
+
+  // Find most costly hour
+  const costlyPoint = currentData.reduce((max, point) =>
+    point.cost > max.cost ? point : max
+  );
+  const costlyHour = new Date(costlyPoint.timestamp).getHours();
+
+  // Find peak demand hour
+  const peakDemandPoint = currentData.reduce((max, point) =>
+    point.peakDemand > max.peakDemand ? point : max
+  );
+  const peakDemandHour = new Date(peakDemandPoint.timestamp).getHours();
+
+  // Calculate percentage changes
+  const currentConsumption = currentData.reduce((sum, p) => sum + p.consumption, 0);
+  const previousConsumption = previousData.reduce((sum, p) => sum + p.consumption, 0);
+  const consumptionChange = previousConsumption === 0 ? 0 : ((currentConsumption - previousConsumption) / previousConsumption) * 100;
+
+  const currentCost = currentData.reduce((sum, p) => sum + p.cost, 0);
+  const previousCost = previousData.reduce((sum, p) => sum + p.cost, 0);
+  const costChange = previousCost === 0 ? 0 : ((currentCost - previousCost) / previousCost) * 100;
+
+  const currentPeakDemand = Math.max(...currentData.map(p => p.peakDemand));
+  const previousPeakDemand = Math.max(...previousData.map(p => p.peakDemand));
+  const peakDemandChange = previousPeakDemand === 0 ? 0 : ((currentPeakDemand - previousPeakDemand) / previousPeakDemand) * 100;
+
+  const currentAvgPower = currentData.reduce((sum, p) => sum + p.consumption, 0) / currentData.length;
+  const previousAvgPower = previousData.reduce((sum, p) => sum + p.consumption, 0) / previousData.length;
+  const avgPowerChange = previousAvgPower === 0 ? 0 : ((currentAvgPower - previousAvgPower) / previousAvgPower) * 100;
+
+  // Format hours
+  const formatHour = (hour: number) => {
+    if (hour === 0) return "12:00 AM";
+    if (hour < 12) return `${hour}:00 AM`;
+    if (hour === 12) return "12:00 PM";
+    return `${hour - 12}:00 PM`;
+  };
+
+  // Check if hour is business hours (9 AM - 5 PM)
+  const isBusinessHours = (hour: number) => hour >= 9 && hour <= 17;
+
+  return {
+    consumption: Math.abs(consumptionChange) > 5
+      ? consumptionChange > 0
+        ? `Main usage spike occurred at ${formatHour(peakHour)}.`
+        : `Lowest consumption was at ${formatHour(lowHour)}.`
+      : "Usage consistent with previous period.",
+
+    cost: Math.abs(costChange) > 5
+      ? costChange > 0
+        ? `${formatHour(costlyHour)} was the most costly hour.`
+        : `Savings driven by low usage at ${formatHour(lowHour)}.`
+      : "Cost distribution is normal.",
+
+    peakDemand: Math.abs(peakDemandChange) > 5
+      ? isBusinessHours(peakDemandHour)
+        ? `Peak occurred at ${formatHour(peakDemandHour)}, as expected.`
+        : `Unusual peak at ${formatHour(peakDemandHour)} outside of business hours.`
+      : "Peak demand is stable.",
+
+    averagePower: Math.abs(avgPowerChange) > 5
+      ? avgPowerChange > 0
+        ? `Baseload ${Math.abs(avgPowerChange).toFixed(1)}% higher than previous period.`
+        : `Baseload ${Math.abs(avgPowerChange).toFixed(1)}% lower than previous period.`
+      : "Overnight usage is stable."
+  };
+}
+
+/**
  * Generate aggregated KPI metrics from energy data
  */
 export function calculateKPIMetrics(
   data: EnergyData[],
   previousData: EnergyData[]
-): {
-  consumption: { value: number; change: number };
-  cost: { value: number; change: number };
-  peakDemand: { value: number; change: number };
-  averagePower: { value: number; change: number };
-} {
+): KPIMetrics {
   const currentConsumption = data.reduce((sum, d) => sum + d.consumption, 0);
   const currentCost = data.reduce((sum, d) => sum + d.cost, 0);
   const currentPeakDemand = Math.max(...data.map((d) => d.peakDemand));
@@ -195,22 +281,29 @@ export function calculateKPIMetrics(
     return ((current - previous) / previous) * 100;
   };
 
+  // Generate AI insights
+  const insights = generateAIInsights(data, previousData);
+
   return {
     consumption: {
       value: currentConsumption,
       change: calculateChange(currentConsumption, previousConsumption),
+      insight: insights.consumption,
     },
     cost: {
       value: currentCost,
       change: calculateChange(currentCost, previousCost),
+      insight: insights.cost,
     },
     peakDemand: {
       value: currentPeakDemand,
       change: calculateChange(currentPeakDemand, previousPeakDemand),
+      insight: insights.peakDemand,
     },
     averagePower: {
       value: currentAveragePower,
       change: calculateChange(currentAveragePower, previousAveragePower),
+      insight: insights.averagePower,
     },
   };
 }

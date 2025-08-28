@@ -32,6 +32,19 @@ export interface KPIMetric {
   icon?: string;
 }
 
+export interface EnhancedKPIMetric {
+  value: number;
+  change: number;
+  insight: string;
+}
+
+export interface KPIMetrics {
+  consumption: EnhancedKPIMetric;
+  cost: EnhancedKPIMetric;
+  peakDemand: EnhancedKPIMetric;
+  averagePower: EnhancedKPIMetric;
+}
+
 export interface User {
   id: string;
   email: string;
