@@ -25,13 +25,19 @@ export const useSiteStore = create<SiteState & SiteActions>()(
 
       // Actions
       loadSites: () => {
+        const currentState = get();
+        if (currentState.isLoading || currentState.sites.length > 0) {
+          return; // Prevent duplicate loading
+        }
+
         set({ isLoading: true });
         // Simulate loading from mock data
         setTimeout(() => {
           const sites = sitesData as Site[];
+          const state = get();
           set({
             sites,
-            selectedSite: get().selectedSite || sites[0], // Default to first site
+            selectedSite: state.selectedSite || sites[0], // Default to first site
             isLoading: false,
           });
         }, 100);
@@ -53,6 +59,7 @@ export const useSiteStore = create<SiteState & SiteActions>()(
         selectedSite: state.selectedSite,
         // Don't persist sites array as it's loaded from mock data
       }),
+      skipHydration: true, // This helps with SSR hydration issues
     }
   )
 );

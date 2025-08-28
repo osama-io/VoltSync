@@ -87,15 +87,24 @@ export function TimeFilter({ className }: TimeFilterProps) {
         type="single"
         value={timeRange}
         onValueChange={handleTimeRangeChange}
-        className="rounded-lg border p-1"
+        className="h-10 rounded-lg border bg-background p-1"
       >
-        <ToggleGroupItem value="day" className="px-3 py-2">
+        <ToggleGroupItem
+          value="day"
+          className="h-8 px-3 py-2 data-[state=on]:rounded-md data-[state=on]:bg-foreground data-[state=on]:text-background"
+        >
           Day
         </ToggleGroupItem>
-        <ToggleGroupItem value="week" className="px-3 py-2">
+        <ToggleGroupItem
+          value="week"
+          className="h-8 px-3 py-2 data-[state=on]:rounded-md data-[state=on]:bg-foreground data-[state=on]:text-background"
+        >
           Week
         </ToggleGroupItem>
-        <ToggleGroupItem value="month" className="px-3 py-2">
+        <ToggleGroupItem
+          value="month"
+          className="h-8 px-3 py-2 data-[state=on]:rounded-md data-[state=on]:bg-foreground data-[state=on]:text-background"
+        >
           Month
         </ToggleGroupItem>
       </ToggleGroup>
@@ -105,7 +114,7 @@ export function TimeFilter({ className }: TimeFilterProps) {
         <PopoverTrigger asChild>
           <Button
             variant={timeRange === "custom" ? "default" : "outline"}
-            className="px-3 py-2"
+            className="h-10 px-3 py-2"
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
             Custom
@@ -135,7 +144,7 @@ export function TimeFilter({ className }: TimeFilterProps) {
           variant="outline"
           size="icon"
           onClick={() => navigateTimeRange("prev")}
-          className="h-8 w-8"
+          className="h-10 w-10"
         >
           <ChevronLeftIcon className="h-4 w-4" />
         </Button>
@@ -143,7 +152,7 @@ export function TimeFilter({ className }: TimeFilterProps) {
           variant="outline"
           size="icon"
           onClick={() => navigateTimeRange("next")}
-          className="h-8 w-8"
+          className="h-10 w-10"
         >
           <ChevronRightIcon className="h-4 w-4" />
         </Button>

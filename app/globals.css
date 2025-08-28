@@ -131,6 +131,38 @@
       "rlig" 1,
       "calt" 1;
   }
+
+  /* Optimized smooth theme transitions */
+  body,
+  [data-theme],
+  .bg-background,
+  .bg-card,
+  .bg-popover,
+  .bg-primary,
+  .bg-secondary,
+  .bg-muted,
+  .bg-accent,
+  .text-foreground,
+  .text-card-foreground,
+  .text-popover-foreground,
+  .text-primary-foreground,
+  .text-secondary-foreground,
+  .text-muted-foreground,
+  .text-accent-foreground,
+  .border-border {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  /* Chart and SVG elements */
+  svg,
+  .recharts-wrapper {
+    transition:
+      fill 150ms ease-out,
+      stroke 150ms ease-out;
+  }
 }
 
 @layer components {

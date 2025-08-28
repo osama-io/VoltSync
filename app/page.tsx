@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TimeFilter } from "@/components/dashboard/time-filter";
 import { KPICards } from "@/components/dashboard/kpi-cards";
@@ -12,7 +11,7 @@ import { useSiteStore } from "@/store/site-store";
 import { useResponsive } from "@/hooks/use-responsive";
 
 export default function DashboardPage() {
-  const { selectedSite } = useSiteStore();
+  const { sites, selectedSite, loadSites, selectSite } = useSiteStore();
   const {
     energyData,
     isLoading,
@@ -22,6 +21,15 @@ export default function DashboardPage() {
     lastUpdated,
   } = useDashboardStore();
   const { isMobile } = useResponsive();
+
+  // Ensure sites are loaded and a site is selected
+  useEffect(() => {
+    if (sites.length === 0) {
+      loadSites();
+    } else if (!selectedSite && sites.length > 0) {
+      selectSite(sites[0].id);
+    }
+  }, [sites, selectedSite, loadSites, selectSite]);
 
   // Load initial data when component mounts or site changes
   useEffect(() => {
@@ -39,39 +47,6 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto p-6">
       <div className="space-y-6">
-        {/* Page Header */}
-        <div className="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
-            <p className="text-muted-foreground">
-              Monitor your energy consumption and performance metrics
-              {selectedSite && (
-                <span className="ml-2 text-sm">• {selectedSite.name}</span>
-              )}
-            </p>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            {lastUpdated && (
-              <span className="text-xs text-muted-foreground">
-                Last updated: {lastUpdated.toLocaleTimeString()}
-              </span>
-            )}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleRefresh}
-              disabled={isLoading}
-              className="flex items-center gap-2"
-            >
-              <RefreshCw
-                className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
-              />
-              Refresh
-            </Button>
-          </div>
-        </div>
-
         {/* Time Filter */}
         <TimeFilter className="w-full" />
 

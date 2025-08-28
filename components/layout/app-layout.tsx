@@ -6,7 +6,7 @@ import { MainSidebar } from "./main-sidebar";
 import { MainHeader } from "./main-header";
 import { useNavigationStore } from "@/store/navigation-store";
 import { useAppStore } from "@/store/app-store";
-import { useThemeStore } from "@/store/theme-store";
+import { useSiteStore } from "@/store/site-store";
 import { useResponsive } from "@/hooks/use-responsive";
 import { useKeyboardNavigation } from "@/hooks/use-keyboard-navigation";
 
@@ -17,42 +17,24 @@ interface AppLayoutProps {
 export function AppLayout({ children }: AppLayoutProps) {
   const { setIsMobile } = useNavigationStore();
   const { initialize } = useAppStore();
-  const { setTheme, setSystemTheme, theme } = useThemeStore();
   const { isMobile } = useResponsive();
 
   // Initialize keyboard navigation
   useKeyboardNavigation();
 
-  // Initialize theme system
+  // Initialize stores with proper hydration
   useEffect(() => {
-    // Detect system theme
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const systemTheme = mediaQuery.matches ? "dark" : "light";
-    setSystemTheme(systemTheme);
+    // Hydrate site store
+    useSiteStore.persist.rehydrate();
 
-    // Apply initial theme
-    if (theme === "system") {
-      setTheme("system");
-    }
-
-    // Listen for system theme changes
-    const handleThemeChange = (e: MediaQueryListEvent) => {
-      setSystemTheme(e.matches ? "dark" : "light");
-    };
-
-    mediaQuery.addEventListener("change", handleThemeChange);
-    return () => mediaQuery.removeEventListener("change", handleThemeChange);
-  }, [setSystemTheme, setTheme, theme]);
+    // Initialize app
+    initialize();
+  }, [initialize]);
 
   // Update mobile state
   useEffect(() => {
     setIsMobile(isMobile);
   }, [isMobile, setIsMobile]);
-
-  // Initialize app
-  useEffect(() => {
-    initialize();
-  }, [initialize]);
 
   return (
     <SidebarProvider>

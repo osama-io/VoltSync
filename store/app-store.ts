@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { useSiteStore } from "./site-store";
 
 export interface AppState {
   isInitialized: boolean;
@@ -23,7 +24,11 @@ export const useAppStore = create<AppState & AppActions>((set) => ({
   lastUpdated: null,
 
   // Actions
-  initialize: () => set({ isInitialized: true, lastUpdated: new Date() }),
+  initialize: () => {
+    // Load sites on app initialization
+    useSiteStore.getState().loadSites();
+    set({ isInitialized: true, lastUpdated: new Date() });
+  },
   setLoading: (loading) => set({ isLoading: loading }),
   setError: (error) => set({ error }),
   clearError: () => set({ error: null }),
