@@ -32,7 +32,9 @@ export function MainHeader() {
   return (
     <header className="flex h-16 items-center justify-between border-b bg-background px-6">
       <div className="flex items-center space-x-4">
-        <SidebarTrigger className="md:hidden" />
+        <SidebarTrigger className="-ml-1" />
+        
+        <div className="h-6 w-px bg-border" />
 
         <div className="flex flex-col">
           <h1 className="text-lg font-semibold">Dashboard</h1>

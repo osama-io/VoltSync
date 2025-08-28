@@ -1,15 +1,21 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import * as React from "react";
 import {
-  Home,
   BarChart3,
   FileText,
   Settings,
-  ChevronLeft,
-  ChevronRight,
+  HelpCircle,
+  Search,
+  Database,
+  TrendingUp,
+  Zap,
 } from "lucide-react";
+
+import { NavMain } from "@/components/nav-main";
+import { NavReports } from "@/components/nav-reports";
+import { NavSecondary } from "@/components/nav-secondary";
+;
 import {
   Sidebar,
   SidebarContent,
@@ -19,113 +25,95 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
-import { useNavigationStore } from "@/store/navigation-store";
 import { APP_CONFIG, ROUTES } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
-const navigationItems = [
-  {
-    title: "Dashboard",
-    href: ROUTES.dashboard,
-    icon: Home,
-    description: "Energy consumption overview",
-  },
-  {
-    title: "Analysis",
-    href: ROUTES.analysis,
-    icon: BarChart3,
-    description: "Site comparison and trends",
-  },
-  {
-    title: "Reporting",
-    href: ROUTES.reporting,
-    icon: FileText,
-    description: "Export and generate reports",
-  },
-  {
-    title: "Settings",
-    href: ROUTES.settings,
-    icon: Settings,
-    description: "System configuration",
-  },
-];
+const data = {
+  navMain: [
+    {
+      title: "Dashboard",
+      url: ROUTES.dashboard,
+      icon: BarChart3,
+    },
+    {
+      title: "Analysis",
+      url: ROUTES.analysis,
+      icon: TrendingUp,
+    },
+    {
+      title: "Reporting",
+      url: ROUTES.reporting,
+      icon: FileText,
+    },
+  ],
+  reports: [
+    {
+      name: "Energy Data",
+      url: "#",
+      icon: Database,
+    },
+    {
+      name: "Consumption Reports",
+      url: "#",
+      icon: FileText,
+    },
+    {
+      name: "Peak Demand Analysis",
+      url: "#",
+      icon: TrendingUp,
+    },
+  ],
+  navSecondary: [
+    {
+      title: "Settings",
+      url: ROUTES.settings,
+      icon: Settings,
+    },
+    {
+      title: "Get Help",
+      url: "#",
+      icon: HelpCircle,
+    },
+    {
+      title: "Search",
+      url: "#",
+      icon: Search,
+    },
+  ],
+};
 
-export function MainSidebar() {
-  const pathname = usePathname();
-  const { isSidebarCollapsed, toggleSidebarCollapsed } = useNavigationStore();
-
+export function MainSidebar({
+  ...props
+}: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="icon" className="border-r bg-card">
-      <SidebarHeader className="border-b p-6">
-        <div className="flex items-center justify-between">
-          <div
-            className={cn(
-              "flex items-center space-x-2 transition-opacity",
-              isSidebarCollapsed && "opacity-0"
-            )}
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BarChart3 className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-sm font-semibold leading-none">
-                {APP_CONFIG.name}
-              </h1>
-              <p className="text-xs text-muted-foreground">
-                v{APP_CONFIG.version}
-              </p>
-            </div>
-          </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleSidebarCollapsed}
-            className="h-6 w-6"
-          >
-            {isSidebarCollapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </Button>
-        </div>
-      </SidebarHeader>
-
-      <SidebarContent className="p-2">
+    <Sidebar collapsible="icon" {...props}>
+      <SidebarHeader>
         <SidebarMenu>
-          {navigationItems.map((item) => {
-            const isActive = pathname === item.href;
-            const Icon = item.icon;
-
-            return (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={isActive}
-                  tooltip={isSidebarCollapsed ? item.title : undefined}
-                >
-                  <Link href={item.href} className="flex items-center">
-                    <Icon className="h-5 w-5" />
-                    <span className="ml-3 font-medium">{item.title}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            );
-          })}
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              size="lg"
+              className="data-[slot=sidebar-menu-button]:!p-1.5"
+            >
+              <a href={ROUTES.dashboard}>
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                  <Zap className="size-4" />
+                </div>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">
+                    {APP_CONFIG.name}
+                  </span>
+                  <span className="truncate text-xs">Energy Management</span>
+                </div>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <NavMain items={data.navMain} />
+        <NavReports items={data.reports} />
+        <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
-
-      <SidebarFooter className="border-t p-4">
-        <div
-          className={cn(
-            "text-center text-xs text-muted-foreground transition-opacity",
-            isSidebarCollapsed && "opacity-0"
-          )}
-        >
-          © 2024 {APP_CONFIG.company}
-        </div>
-      </SidebarFooter>
     </Sidebar>
   );
 }

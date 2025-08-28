@@ -42,7 +42,11 @@ export function AppLayout({ children }: AppLayoutProps) {
         <MainSidebar />
         <SidebarInset className="flex flex-1 flex-col">
           <MainHeader />
-          <main className="flex-1 overflow-auto p-6">{children}</main>
+          <main className="flex-1 overflow-auto p-6">
+            <div className="mx-auto w-full rounded-xl bg-background">
+              {children}
+            </div>
+          </main>
         </SidebarInset>
       </div>
     </SidebarProvider>
